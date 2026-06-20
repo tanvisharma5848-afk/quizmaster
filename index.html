@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tech Quiz - Hackathon Edition</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Header with Dark Mode Toggle -->
+    <header class="header">
+        <div class="header-content">
+            <h1 class="title">Tech Quiz</h1>
+            <button class="dark-mode-toggle" id="darkModeToggle" title="Toggle dark mode">
+                <span class="icon">🌙</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Main Quiz Container -->
+    <main class="container">
+        <!-- Start Screen -->
+        <div class="screen screen-start active" id="startScreen">
+            <div class="start-content">
+                <h2>Welcome to Tech Quiz</h2>
+                <p class="subtitle">Test your tech knowledge!</p>
+                <div class="quiz-info">
+                    <div class="info-item">
+                        <strong>Questions:</strong> <span id="totalQuestions">15</span>
+                    </div>
+                    <div class="info-item">
+                        <strong>Time Limit:</strong> <span id="timeLimit">10 minutes</span>
+                    </div>
+                    <div class="info-item">
+                        <strong>Format:</strong> Multiple Choice
+                    </div>
+                </div>
+                <button class="btn btn-primary btn-large" id="startBtn">Start Quiz</button>
+            </div>
+        </div>
+
+        <!-- Quiz Screen -->
+        <div class="screen screen-quiz" id="quizScreen">
+            <div class="quiz-header">
+                <div class="progress-container">
+                    <div class="progress-info">
+                        <span id="questionCounter">1</span> / <span id="totalQuestionsCounter">15</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progressFill"></div>
+                    </div>
+                </div>
+                <div class="quiz-stats">
+                    <div class="score-display">Score: <span id="scoreDisplay">0</span></div>
+                    <div class="timer" id="timer">10:00</div>
+                </div>
+            </div>
+
+            <div class="quiz-body">
+                <div class="question-card">
+                    <h2 class="question-text" id="questionText"></h2>
+                    <div class="options-grid" id="optionsContainer">
+                        <!-- Options will be inserted here dynamically -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- End Screen -->
+        <div class="screen screen-end" id="endScreen">
+            <div class="end-content">
+                <h2>Quiz Completed!</h2>
+                <div class="final-score">
+                    <div class="score-circle">
+                        <span class="score-value" id="finalScore">0</span>
+                        <span class="score-max">/ <span id="maxScore">15</span></span>
+                    </div>
+                </div>
+                <p class="score-percentage" id="scorePercentage">0%</p>
+                <p class="score-message" id="scoreMessage"></p>
+                
+                <div class="quiz-summary" id="quizSummary">
+                    <!-- Summary will be inserted here -->
+                </div>
+
+                <div class="button-group">
+                    <button class="btn btn-primary" id="retakeBtn">Retake Quiz</button>
+                    <button class="btn btn-secondary" id="reviewBtn">Review Answers</button>
+                </div>
+
+                <div class="history-section">
+                    <h3>Previous Attempts</h3>
+                    <div class="history-list" id="historyList">
+                        <!-- History will be inserted here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Review Screen -->
+        <div class="screen screen-review" id="reviewScreen">
+            <div class="review-header">
+                <h2>Review Your Answers</h2>
+                <button class="btn btn-secondary" id="backBtn">Back to Results</button>
+            </div>
+            <div class="review-content" id="reviewContent">
+                <!-- Review details will be inserted here -->
+            </div>
+        </div>
+    </main>
+
+    <!-- Quiz Data -->
+    <script>
+        const quizData = [
+            {
+                question: "What does HTML stand for?",
+                options: ["Hyper Text Markup Language", "High Tech Modern Language", "Home Tool Markup Language", "Hyperlinks and Text Markup Language"],
+                correct: 0
+            },
+            {
+                question: "Which CSS property is used to control the spacing outside an element?",
+                options: ["padding", "margin", "border", "spacing"],
+                correct: 1
+            },
+            {
+                question: "What is the correct way to declare a variable in JavaScript?",
+                options: ["var x = 5;", "variable x = 5;", "x := 5;", "declare x = 5;"],
+                correct: 0
+            },
+            {
+                question: "Which of the following is NOT a JavaScript data type?",
+                options: ["String", "Number", "Character", "Boolean"],
+                correct: 2
+            },
+            {
+                question: "What does the 'this' keyword refer to in JavaScript?",
+                options: ["The global object", "The object that the method is called on", "The previous variable", "The next element in the DOM"],
+                correct: 1
+            },
+            {
+                question: "Which HTTP method is used to request data from a specified resource?",
+                options: ["POST", "GET", "PUT", "DELETE"],
+                correct: 1
+            },
+            {
+                question: "What is the purpose of the box model in CSS?",
+                options: ["To create 3D effects", "To define margins, borders, padding, and content area", "To handle animations", "To manage color schemes"],
+                correct: 1
+            },
+            {
+                question: "What does REST stand for?",
+                options: ["Representational State Transfer", "Remote Electronic Service Transfer", "Requested Endpoint State Technology", "Resource Exchange and Storage Transfer"],
+                correct: 0
+            },
+            {
+                question: "Which of the following is a front-end framework?",
+                options: ["Node.js", "Django", "React", "Laravel"],
+                correct: 2
+            },
+            {
+                question: "What is the correct syntax for a function in JavaScript?",
+                options: ["function myFunc() {}", "func myFunc() {}", "function: myFunc() {}", "def myFunc() {}"],
+                correct: 0
+            },
+            {
+                question: "Which command is used to initialize a new Git repository?",
+                options: ["git clone", "git init", "git start", "git new"],
+                correct: 1
+            },
+            {
+                question: "What is the purpose of JSON?",
+                options: ["To create web pages", "To store and exchange data in a lightweight format", "To style HTML elements", "To manage databases"],
+                correct: 1
+            },
+            {
+                question: "Which selector in CSS targets an element by its id?",
+                options: [".id", "#id", "@id", ":id"],
+                correct: 1
+            },
+            {
+                question: "What does 'DRY' stand for in programming?",
+                options: ["Don't Repeat Yourself", "Data Retrieval Yield", "Dynamic Resource Yielding", "Developer Requirement Year"],
+                correct: 0
+            },
+            {
+                question: "Which of the following is NOT a front-end language?",
+                options: ["HTML", "CSS", "SQL", "JavaScript"],
+                correct: 2
+            }
+        ];
+    </script>
+
+    <script src="script.js"></script>
+</body>
+</html>
